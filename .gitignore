@@ -1,0 +1,23 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Base de datos H2 local
+data/
+*.mv.db
+*.trace.db
+
+# Editores
+.idea
+*.iws
+*.iml
+*.ipr
+.vscode/
+
+# Registros y sistema
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
