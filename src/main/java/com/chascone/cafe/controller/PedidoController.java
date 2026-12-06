@@ -24,7 +24,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/pedidos")
+@RequestMapping({"/api/v1/pedidos", "/api/pedidos"})
 @Tag(name = "Pedidos", description = "Registro de pedidos y control de stock")
 public class PedidoController {
 

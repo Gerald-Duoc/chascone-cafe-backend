@@ -22,7 +22,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/productos")
+@RequestMapping({"/api/v1/productos", "/api/productos"})
 @Tag(name = "Productos", description = "Catálogo de bebidas, utensilios y accesorios")
 public class ProductoController {
 

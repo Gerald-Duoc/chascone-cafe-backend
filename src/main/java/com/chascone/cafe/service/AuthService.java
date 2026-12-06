@@ -115,6 +115,21 @@ public class AuthService {
         return construirRespuesta(usuario, token);
     }
 
+    /**
+     * Renueva el JWT de un usuario ya autenticado. El filtro de seguridad valida
+     * la firma y la vigencia del token anterior antes de llegar aquí, por lo que
+     * solo se emite un token nuevo para una identidad válida.
+     */
+    public AuthResponse renovarToken(String correo) {
+        Usuario usuario = usuarioRepository.findByCorreo(correo)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado."));
+
+        UserDetails userDetails = userDetailsService.loadUserByUsername(usuario.getCorreo());
+        String token = jwtService.generarToken(userDetails);
+
+        return construirRespuesta(usuario, token);
+    }
+
     public UsuarioResponse usuarioActual(String correo) {
         Usuario usuario = usuarioRepository.findByCorreo(correo)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado."));

@@ -25,7 +25,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/usuarios")
+@RequestMapping({"/api/v1/usuarios", "/api/usuarios"})
 @Tag(name = "Usuarios", description = "CRUD de usuarios y roles (solo administradores)")
 @SecurityRequirement(name = "bearerAuth")
 public class UsuarioController {

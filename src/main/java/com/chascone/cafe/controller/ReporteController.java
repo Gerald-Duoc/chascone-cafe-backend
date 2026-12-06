@@ -14,7 +14,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/reportes")
+@RequestMapping({"/api/v1/reportes", "/api/reportes"})
 @Tag(name = "Reportes", description = "Resumen de ventas por periodo (solo administradores)")
 @SecurityRequirement(name = "bearerAuth")
 public class ReporteController {

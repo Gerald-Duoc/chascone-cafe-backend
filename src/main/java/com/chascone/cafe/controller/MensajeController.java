@@ -23,7 +23,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/mensajes")
+@RequestMapping({"/api/v1/mensajes", "/api/mensajes"})
 @Tag(name = "Mensajes", description = "Formulario de contacto y bandeja de entrada")
 public class MensajeController {
 

@@ -16,10 +16,11 @@ import com.chascone.cafe.dto.UsuarioResponse;
 import com.chascone.cafe.service.AuthService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping({"/api/v1/auth", "/api/auth"})
 @Tag(name = "Autenticación", description = "Registro, inicio de sesión y sesión actual con JWT")
 public class AuthController {
 
@@ -39,6 +40,15 @@ public class AuthController {
     @Operation(summary = "Iniciar sesión", description = "Valida correo y contraseña, y devuelve un token JWT con los roles del usuario. Endpoint público.")
     public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
         return ResponseEntity.ok(authService.login(request));
+    }
+
+    @PostMapping("/refresh")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(
+            summary = "Renovar token JWT",
+            description = "Recibe un JWT vigente en el header Authorization y devuelve un token nuevo con la misma identidad y roles. Permite mantener la sesión activa sin volver a pedir la contraseña.")
+    public ResponseEntity<AuthResponse> renovar(Authentication authentication) {
+        return ResponseEntity.ok(authService.renovarToken(authentication.getName()));
     }
 
     @GetMapping("/me")

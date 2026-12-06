@@ -23,7 +23,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/alertas")
+@RequestMapping({"/api/v1/alertas", "/api/alertas"})
 @Tag(name = "Alertas de stock", description = "Avisos cuando un producto llega a su nivel crítico")
 @SecurityRequirement(name = "bearerAuth")
 public class AlertaController {

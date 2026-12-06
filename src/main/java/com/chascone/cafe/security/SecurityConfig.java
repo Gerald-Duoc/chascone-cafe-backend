@@ -56,25 +56,36 @@ public class SecurityConfig {
                                 "/h2-console/**", "/error")
                         .permitAll()
 
-                        // Endpoints publicos
-                        .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/productos/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/pedidos").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/mensajes").permitAll()
+                        // Endpoints publicos (version v1 y alias legado /api)
+                        .requestMatchers("/api/auth/login", "/api/v1/auth/login",
+                                "/api/auth/register", "/api/v1/auth/register")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/v1/productos/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/pedidos", "/api/v1/pedidos").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/mensajes", "/api/v1/mensajes").permitAll()
 
-                        // Sesion del usuario autenticado
-                        .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/pedidos/mis-pedidos").authenticated()
+                        // Sesion del usuario autenticado (incluye renovacion de token)
+                        .requestMatchers(HttpMethod.GET, "/api/auth/me", "/api/v1/auth/me").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/refresh", "/api/v1/auth/refresh")
+                        .authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/pedidos/mis-pedidos", "/api/v1/pedidos/mis-pedidos")
+                        .authenticated()
 
                         // Solo administradores
-                        .requestMatchers("/api/usuarios/**", "/api/reportes/**").hasRole("ADMIN")
+                        .requestMatchers("/api/usuarios/**", "/api/v1/usuarios/**",
+                                "/api/reportes/**", "/api/v1/reportes/**")
+                        .hasRole("ADMIN")
 
                         // Productos: el vendedor puede crear/editar, solo el admin elimina
-                        .requestMatchers(HttpMethod.DELETE, "/api/productos/**").hasRole("ADMIN")
-                        .requestMatchers("/api/productos/**").hasAnyRole("ADMIN", "VENDEDOR")
+                        .requestMatchers(HttpMethod.DELETE, "/api/productos/**", "/api/v1/productos/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers("/api/productos/**", "/api/v1/productos/**")
+                        .hasAnyRole("ADMIN", "VENDEDOR")
 
                         // Operacion diaria: administradores y vendedores
-                        .requestMatchers("/api/pedidos/**", "/api/mensajes/**", "/api/alertas/**")
+                        .requestMatchers("/api/pedidos/**", "/api/v1/pedidos/**",
+                                "/api/mensajes/**", "/api/v1/mensajes/**",
+                                "/api/alertas/**", "/api/v1/alertas/**")
                         .hasAnyRole("ADMIN", "VENDEDOR")
 
                         .anyRequest().authenticated())
